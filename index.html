@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabacaria - Catálogo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Faixa Superior -->
+    <div class="top-banner" id="topBanner">
+        <div class="banner-content">
+            <div class="banner-text">
+                <h1 id="lojaNome">Imperium Lounge</h1>
+                <p id="lojaSlogan">Catalogo de venda</p>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <nav>
+            <button id="catalogoBtn" class="active">Catálogo</button>
+            <button id="carrinhoBtn">Carrinho</button>
+            <button id="comandasBtn">Comandas</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Seção Catálogo -->
+        <section id="catalogoSection" class="active">
+            <div class="section-header">
+                <h2>Catálogo de Produtos</h2>
+                <button id="addProdutoBtn" class="btn-primary">+ Adicionar Produto</button>
+            </div>
+            <div id="catalogoContainer" class="products-grid"></div>
+        </section>
+
+        <!-- Seção Carrinho -->
+        <section id="carrinhoSection">
+            <h2>Meu Carrinho</h2>
+            <div id="carrinhoContainer"></div>
+            <div id="carrinhoTotal" class="total"></div>
+            <button id="finalizarComandaBtn" class="btn-success">Finalizar Comanda</button>
+        </section>
+
+        <!-- Seção Comandas -->
+        <section id="comandasSection">
+            <h2>Comandas Salvas</h2>
+            <div id="comandasContainer"></div>
+        </section>
+    </main>
+
+    <!-- Modal para Adicionar Produto -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Adicionar Novo Produto</h3>
+            <form id="addProdutoForm">
+                <input type="text" id="produtoNome" placeholder="Nome do produto" required>
+                <input type="number" id="produtoPreco" placeholder="Preço (R$)" step="0.01" required>
+                <button type="submit" class="btn-primary">Adicionar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para Nome da Comanda -->
+    <div id="modalComanda" class="modal">
+        <div class="modal-content">
+            <span class="close-comanda">&times;</span>
+            <h3>Nome da Comanda</h3>
+            <form id="comandaForm">
+                <input type="text" id="comandaNome" placeholder="Nome do cliente/mesa" required>
+                <button type="submit" class="btn-success">Salvar Comanda</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para Adicionar Itens à Comanda Existente -->
+    <div id="modalAddItemComanda" class="modal">
+        <div class="modal-content">
+            <span class="close-add-item">&times;</span>
+            <h3 id="addItemComandaTitle">Adicionar Itens à Comanda</h3>
+            <div id="comandaInfo" style="margin-bottom: 15px; padding: 10px; background: var(--medium-gray); border-radius: 5px;"></div>
+            <h4>Produtos Disponíveis:</h4>
+            <div id="produtosDisponiveis" style="max-height: 300px; overflow-y: auto; margin-bottom: 15px;"></div>
+            <button id="confirmarAdicionarItens" class="btn-success">Adicionar Itens Selecionados</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
